@@ -1,0 +1,1 @@
+import{k as r}from"./index-DL4Iu9tS.js";function o(){return r.get("/api/users/roles")}function u(){return r.get("/api/users/workers")}function n(e){return r.post("/api/users/roles",e)}function a(e,s){return r.put(`/api/users/roles/${e}`,s)}function i(e){return r.delete(`/api/users/roles/${e}`)}export{o as a,n as c,i as d,u as g,a as u};

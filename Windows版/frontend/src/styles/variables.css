@@ -1,0 +1,154 @@
+/* ============================================================
+   梯小维 — 全局设计变量系统
+   管理员端与工人端共用同一设计语言，仅通过 CSS 变量区分色彩
+   ============================================================ */
+
+/* --- 管理员端默认变量（蓝紫系） --- */
+:root {
+  /* 主色系 */
+  --primary:           #2563EB;
+  --primary-light:     #3B82F6;
+  --primary-soft:      #DBEAFE;
+  --primary-gradient:  linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+
+  /* 侧边栏 */
+  --sidebar-bg:        linear-gradient(180deg, rgba(15, 27, 45, 0.96) 0%, rgba(26, 42, 74, 0.94) 100%);
+  --sidebar-shadow:    18px 0 48px rgba(15, 23, 42, 0.12);
+  --sidebar-active:    linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(124, 58, 237, 0.82));
+
+  /* 品牌标识 */
+  --brand-mark-bg:     linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  --brand-mark-shadow: 0 14px 28px rgba(37, 99, 235, 0.24);
+
+  /* Badge */
+  --badge-bg:          #2563EB;
+  --badge-gradient:    linear-gradient(135deg, #2563EB, #7C3AED);
+  --badge-text:        '管理员端';
+
+  /* 退出按钮 */
+  --logout-border:     rgba(37, 99, 235, 0.36);
+  --logout-bg:         rgba(37, 99, 235, 0.1);
+  --logout-color:      #DBEAFE;
+
+  /* 语义色 */
+  --success:           #10B981;
+  --success-light:     #D1FAE5;
+  --warning:           #F59E0B;
+  --warning-light:     #FEF3C7;
+  --danger:            #EF4444;
+  --danger-light:      #FEE2E2;
+  --info:              #6366F1;
+  --info-light:        #E0E7FF;
+
+  /* 中性色 */
+  --bg-page:           #F8FAFC;
+  --bg-card:           #FFFFFF;
+  --bg-hover:          rgba(255, 255, 255, 0.08);
+  --text-primary:      #172033;
+  --text-secondary:    #66758C;
+  --text-muted:        #94A3B8;
+  --text-sidebar:      rgba(226, 232, 240, 0.78);
+  --text-sidebar-dim:  rgba(226, 232, 240, 0.72);
+  --text-sidebar-bright: rgba(226, 232, 240, 0.9);
+  --border-light:      rgba(226, 232, 240, 0.7);
+  --border-card:       #E8EEF6;
+  --divider-sidebar:   rgba(255, 255, 255, 0.08);
+
+  /* 页面背景渐变装饰 */
+  --bg-page-glow-1:   rgba(56, 189, 248, 0.12);
+  --bg-page-glow-2:   rgba(167, 139, 250, 0.13);
+
+  /* 头部 */
+  --header-bg:         rgba(255, 255, 255, 0.72);
+  --header-blur:       14px;
+
+  /* 间距体系 */
+  --gap-xs:            4px;
+  --gap-sm:            8px;
+  --gap-md:            12px;
+  --gap-lg:            16px;
+  --gap-xl:            24px;
+  --gap-2xl:           32px;
+
+  /* 圆角体系 */
+  --radius-sm:         6px;
+  --radius-md:         10px;
+  --radius-lg:         12px;
+  --radius-xl:         16px;
+  --radius-full:       999px;
+
+  /* 字号体系 */
+  --font-xs:           11px;
+  --font-sm:           12px;
+  --font-base:         14px;
+  --font-md:           15px;
+  --font-lg:           16px;
+  --font-xl:           18px;
+  --font-2xl:          24px;
+  --font-3xl:          28px;
+
+  /* 字重 */
+  --weight-normal:     400;
+  --weight-medium:     500;
+  --weight-semibold:   600;
+  --weight-bold:       700;
+  --weight-extrabold:  800;
+
+  /* 尺寸 */
+  --sidebar-width:     220px;
+  --sidebar-collapsed: 60px;
+  --header-height:     64px;
+  --brand-height:      86px;
+  --menu-item-height:  44px;
+
+  /* 卡片 */
+  --card-radius:       var(--radius-lg);
+  --card-shadow:       0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  /* 动画 */
+  --transition-fast:   0.2s ease;
+  --transition-base:   0.28s ease;
+  --transition-slow:   0.34s ease;
+  --transition-sidebar: 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Element Plus 主题覆盖 */
+  --el-color-primary:       var(--primary);
+  --el-color-primary-light: var(--primary-soft);
+  --el-border-radius:       var(--radius-md);
+  --el-border-radius-small: var(--radius-sm);
+  --el-border-radius-base:  var(--radius-md);
+}
+
+/* --- 工人端变量覆盖（绿系） --- */
+:root[data-role="worker"] {
+  --primary:           #10B981;
+  --primary-light:     #34D399;
+  --primary-soft:      #D1FAE5;
+  --primary-gradient:  linear-gradient(135deg, #10B981 0%, #2563EB 100%);
+
+  --sidebar-bg:        linear-gradient(180deg, rgba(15, 35, 48, 0.96) 0%, rgba(18, 58, 49, 0.94) 100%);
+  --sidebar-active:    linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(16, 185, 129, 0.82));
+
+  --brand-mark-bg:     linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+  --brand-mark-shadow: 0 14px 28px rgba(37, 99, 235, 0.24);
+
+  --badge-bg:          #10B981;
+  --badge-gradient:    linear-gradient(135deg, #2563EB, #10B981);
+  --badge-text:        '维修工人端';
+
+  --logout-border:     rgba(16, 185, 129, 0.36);
+  --logout-bg:         rgba(16, 185, 129, 0.1);
+  --logout-color:      #D1FAE5;
+
+  --el-color-primary:       var(--primary);
+  --el-color-primary-light: var(--primary-soft);
+}
+
+/* --- 标签色映射（全局共享） --- */
+.status-pending  { color: var(--warning);  background: var(--warning-light); }
+.status-approved { color: var(--success);  background: var(--success-light); }
+.status-rejected { color: var(--danger);   background: var(--danger-light); }
+.status-parsed   { color: var(--success);  background: var(--success-light); }
+.status-parsing  { color: var(--info);     background: var(--info-light); }
+.status-error    { color: var(--danger);   background: var(--danger-light); }

@@ -1,0 +1,194 @@
+/* ============================================================
+   梯小维 — 全局通用样式（非布局相关）
+   布局样式已在 AdminLayout.vue / WorkerLayout.vue 的 scoped 中
+   ============================================================ */
+
+:root {
+  font-family:
+    Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  background: var(--bg-page);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* ── 页面通用 ── */
+.page {
+  width: 100%;
+}
+
+/* ── 全局统一间距 ── */
+.layout-main > .page,
+.layout-main > div {
+  max-width: 100%;
+}
+
+/* el-card 全局圆角统一 */
+.layout-main :deep(.el-card) {
+  border-radius: var(--card-radius);
+  border-color: var(--border-card);
+}
+
+/* el-table 全局间距 */
+.layout-main :deep(.el-table) {
+  --el-table-border-color: var(--border-card);
+}
+
+/* el-dialog 全局圆角 */
+.el-dialog {
+  border-radius: var(--radius-xl) !important;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--gap-xl);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: var(--font-2xl);
+  color: var(--text-primary);
+}
+
+.page-header p {
+  margin: var(--gap-sm) 0 0;
+  color: var(--text-secondary);
+}
+
+.placeholder-card {
+  border-radius: var(--card-radius);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+}
+
+/* ── Dashboard 指标卡片 ── */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-lg);
+}
+
+.metric-card {
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow var(--transition-fast);
+}
+
+.metric-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.metric-content {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.metric-icon.blue   { color: var(--primary);      background: var(--primary-soft); }
+.metric-icon.red    { color: var(--danger);        background: var(--danger-light); }
+.metric-icon.orange { color: var(--warning);       background: var(--warning-light); }
+.metric-icon.green  { color: var(--success);       background: var(--success-light); }
+.metric-icon.cyan   { color: #168aa5;              background: #e7f8fb; }
+.metric-icon.purple { color: var(--info);           background: var(--info-light); }
+
+.metric-value {
+  font-size: var(--font-3xl);
+  font-weight: var(--weight-extrabold);
+  color: var(--text-primary);
+}
+
+.metric-label {
+  margin-top: var(--gap-xs);
+  color: var(--text-secondary);
+}
+
+.dashboard-alert {
+  margin-bottom: var(--gap-lg);
+}
+
+.dashboard-section {
+  margin-top: var(--gap-xl);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--gap-lg);
+}
+
+.summary-card {
+  border-radius: var(--card-radius);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: var(--weight-bold);
+}
+
+.summary-list {
+  display: grid;
+  gap: var(--gap-md);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--gap-md) 0;
+  border-bottom: 1px solid var(--border-card);
+  color: var(--text-secondary);
+}
+
+.summary-row strong {
+  color: var(--text-primary);
+}
+
+.flow-line {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  color: #34445d;
+  flex-wrap: wrap;
+}
+
+.flow-line span {
+  padding: 10px var(--gap-md);
+  border-radius: var(--card-radius);
+  background: var(--bg-page);
+  border: 1px solid var(--border-card);
+}
+
+.flow-line i {
+  width: 24px;
+  height: 1px;
+  background: var(--text-muted);
+}
